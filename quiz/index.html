@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Are you ECHS ready? Take the Quiz</title>
+<style>
+:root{--navy:#0b1f3a;--navy2:#16355f;--gold:#c6a45a;--gold2:#e8c76a;--paper:#f6f4ee;--ink:#1d2d42;--line:#e3e6ec;--ok:#1f8a4c;--okbg:#e9f7ee;--bad:#c0392b;--badbg:#fdeeec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.top{background:radial-gradient(circle at 85% 0,#2a5088 0,transparent 45%),linear-gradient(135deg,var(--navy),var(--navy2));border-bottom:6px solid var(--gold);padding:14px max(16px,calc((100% - 1040px)/2));display:flex;align-items:center;gap:18px;color:#fff}
+.top img{width:84px;height:84px;border-radius:50%;background:#fff;border:3px solid var(--gold);object-fit:contain;flex:none}
+.brand{line-height:1.05}.brand .big{display:block;font-family:'Arial Black','Segoe UI Black',Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(34px,7.5vw,68px);letter-spacing:3px;background:linear-gradient(180deg,#fff1b8 0,#e8c76a 45%,#c6a45a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #00000055)}.brand .small{display:block;margin-top:6px;color:#dbe5f4;font-size:clamp(13px,2vw,17px);font-weight:700;letter-spacing:1.2px}
+.visit{margin-left:auto;color:var(--gold2);border:1.5px solid var(--gold);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+.visit:hover{background:var(--gold);color:var(--navy)}
+main{max-width:1040px;margin:0 auto;padding:0 16px 30px}
+.hero{margin:18px 0 20px;border-radius:18px;padding:30px 26px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(circle at 88% 15%,#2a5088 0,transparent 42%),radial-gradient(circle at 8% 110%,#264a7e 0,transparent 40%),linear-gradient(135deg,var(--navy),var(--navy2));box-shadow:0 10px 30px #0b1f3a30}
+.hero:after{content:"🏥";position:absolute;right:22px;bottom:-14px;font-size:120px;opacity:.12;transform:rotate(-8deg)}
+.kicker{color:var(--gold2);font-weight:800;letter-spacing:2.5px;font-size:13px;margin:0 0 8px}
+.hero h1{margin:0 0 10px;font-size:clamp(30px,6vw,52px);line-height:1.08}
+.hero h1 span{color:var(--gold2);display:inline-block}
+.hero p.lead{max-width:640px;margin:0 0 16px;font-size:clamp(16px,2.2vw,19px);color:#dbe5f4}
+.quote{display:flex;gap:12px;align-items:center;max-width:680px;background:#fff8e3;color:var(--navy);border-radius:14px;border-left:6px solid var(--gold);padding:13px 16px;margin:0 0 16px;font-size:clamp(16px,2.3vw,20px);font-weight:700;line-height:1.35;box-shadow:0 6px 16px #0003}.quote i{font-style:normal;font-size:32px;flex:none}
+.privacy{display:inline-block;background:#ffffff14;border:1px solid var(--gold);border-radius:999px;padding:7px 15px;font-weight:800;font-size:13px;letter-spacing:.6px;color:var(--gold2)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stat{background:#ffffff12;border:1px solid #ffffff22;border-radius:12px;padding:8px 16px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--gold2);line-height:1.1}.stat span{font-size:12px;letter-spacing:1px;color:#cfdbee;font-weight:700}
+.sect{font-size:13px;letter-spacing:2px;color:#8a6b22;font-weight:800;margin:6px 4px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.qcard{background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;padding:18px 18px 16px;position:relative;display:flex;flex-direction:column;box-shadow:0 6px 20px #10243a10;transition:transform .15s,box-shadow .15s}
+.qcard:hover{transform:translateY(-4px);box-shadow:0 14px 28px #10243a24}
+.ico{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold2);display:flex;align-items:center;justify-content:center;font-size:28px;border:3px solid var(--gold2)}
+.qnum{position:absolute;right:16px;top:14px;font-size:52px;font-weight:900;color:#c6a45a30;line-height:1}
+.new{position:absolute;right:16px;top:-13px;background:#d4342c;color:#fff;font-weight:900;letter-spacing:1.5px;font-size:12px;padding:5px 13px;border-radius:7px;box-shadow:0 3px 8px #0003}
+.ldate{color:#8a6b22;font-weight:800;letter-spacing:1.5px;font-size:13px;margin:12px 0 -6px;min-height:0}
+.qcard h2{font-size:19px;line-height:1.3;color:var(--navy);margin:12px 0 6px}
+.qcard .sub{color:#5f6f84;font-size:14px;margin:0 0 14px}
+.btn{border:0;border-radius:10px;padding:12px 20px;font-weight:800;letter-spacing:.5px}
+.primary{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border:2px solid var(--gold)}
+.primary:hover{background:var(--navy2);box-shadow:0 5px 14px #0b1f3a40}
+.primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.secondary{background:#fff;color:var(--navy);border:2px solid #d7c69b}
+.secondary:hover{background:#faf3df}
+.qcard .btn{margin-top:auto;align-self:flex-start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:18px;box-shadow:0 8px 26px #10243a12}
+.panel h1{margin:0 0 8px;font-size:clamp(22px,4vw,32px);color:var(--navy);line-height:1.2}
+.intro-head{display:flex;gap:16px;align-items:center;margin-bottom:10px}
+.intro-head .ico{width:72px;height:72px;font-size:36px}
+.call{background:#fff8e3;border-left:5px solid var(--gold);border-radius:8px;padding:12px 15px;margin:12px 0;font-weight:600}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:800;color:#5f6f84;letter-spacing:.4px;flex-wrap:wrap}
+.meta .streak{color:#c0661b}
+.bar{height:10px;background:#e8eaee;border-radius:99px;margin:10px 0 8px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .4s}
+.dots{display:flex;gap:6px;margin-bottom:18px}.dots i{flex:1;height:6px;border-radius:4px;background:#e1e4ea}.dots i.cur{background:#8fa6c6}.dots i.done{background:var(--gold)}
+.stem{font-size:clamp(20px,3.2vw,26px);line-height:1.3;color:var(--navy);margin:0 0 16px;font-weight:800}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:9px 0;color:var(--ink);font-size:16px;transition:border-color .12s,background .12s,transform .1s}
+.opt:hover:not(:disabled){border-color:var(--gold);background:#fffaf0;transform:translateX(3px)}
+.opt .L{flex:none;width:34px;height:34px;border-radius:50%;background:#eef1f6;color:var(--navy);font-weight:900;display:flex;align-items:center;justify-content:center}
+.opt.chosen{border-color:var(--gold);background:#fff6dc}.opt.chosen .L{background:var(--gold);color:#fff}
+.opt.picked{border-color:var(--gold);background:#fff6dc;box-shadow:0 0 0 3px #c6a45a40}.opt.picked .L{background:var(--gold);color:#fff}
+.opt:disabled{cursor:default}.opt.dim{opacity:.55}
+.feedback{border-radius:14px;padding:16px 18px;margin-top:14px;line-height:1.5;white-space:pre-line;animation:pop .25s;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border:2px solid var(--gold);font-size:16.5px;box-shadow:0 8px 20px #0b1f3a35}
+.feedback b{display:block;font-size:20px;margin-bottom:5px;color:var(--gold2)}
+.feedback .ans{background:#ffffff1a;border-radius:8px;padding:8px 12px;margin:4px 0 8px;font-weight:700}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.res{text-align:center}
+.ring{width:170px;height:170px;margin:6px auto 0;position:relative}
+.ring svg{transform:rotate(-90deg)}.ring .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:38px;font-weight:900;color:var(--navy);line-height:1}.ring .t small{font-size:13px;color:#5f6f84;font-weight:700;margin-top:4px}
+.badge{font-size:84px;line-height:1.1;margin:6px 0 0;animation:bounce 1s .15s both}
+@keyframes bounce{0%{transform:scale(.2) rotate(-20deg);opacity:0}60%{transform:scale(1.25) rotate(8deg);opacity:1}100%{transform:scale(1)}}
+.rtitle{font-size:clamp(26px,5vw,38px);font-weight:900;color:var(--navy);letter-spacing:1px;margin:2px 0}
+.rmsg{max-width:560px;margin:6px auto 4px;color:#40536b;font-size:17px}
+.res .actions{justify-content:center}
+.cardwrap{margin:18px auto 4px;max-width:440px}.cardwrap h3{margin:0 0 4px;color:var(--navy);font-size:18px}.cardwrap p{margin:0 0 10px;color:#5f6f84;font-size:14px}#card{width:100%;height:auto;border-radius:14px;box-shadow:0 10px 26px #0b1f3a40;border:1px solid #d7c69b}
+.watch{display:inline-block;margin-top:16px;color:var(--navy);font-weight:800;text-decoration:none;border-bottom:2px solid var(--gold)}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:50}
+footer{max-width:1040px;margin:6px auto 22px;padding:0 16px;text-align:center;font-size:11.5px;color:#6a7788}
+@media(max-width:650px){.top img{width:58px;height:58px}.top{gap:12px}.visit{display:none}.hero{padding:22px 18px}.panel{padding:18px 15px}.grid{grid-template-columns:1fr}.hero:after{font-size:90px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="top"><img id="logo" src="../assets/hh-logo.png" alt="Helping Hands for ECHS logo"><div class="brand"><span class="big">ECHS QUIZ</span><span class="small">HELPING HANDS FOR ECHS</span></div><a class="visit" href="https://echscoregroup.github.io/ECHSHELP/" target="_blank" rel="noopener">VISIT MY WEBSITE &#8599;</a></header>
+<main>
+<section id="list">
+<div class="hero"><p class="kicker">LEARN &bull; PRACTISE &bull; IMPROVE</p><h1>Are you <span>ECHS READY?</span></h1><p class="lead">Test what you know about ECHS in a few minutes. Pick a quiz, answer, and read the explanation. Make a few mistakes today and become an ECHS EXPERT in just a few days.</p><div class="quote"><i>&#128172;</i><span>How well do you really know your ECHS? Find out now.</span></div><div class="privacy">&#128274; YOUR QUIZ RESULTS ARE NOT SHARED WITH ANYONE</div><div class="stats" id="stats"></div></div>
+<div class="sect">CHOOSE A QUIZ</div><div class="grid" id="cards"></div>
+</section>
+<section id="intro" hidden><div class="panel"><div class="intro-head"><div class="ico" id="introIcon"></div><div><div class="sect" style="margin:0" id="introNo"></div><h1 id="introTitle"></h1></div></div><div class="privacy" style="background:#fff8e3;color:#8a6b22">&#128274; YOUR QUIZ RESULTS ARE NOT SHARED WITH ANYONE</div><p id="introCount" style="font-weight:700;color:var(--navy)"></p><div class="call" id="introMessage" hidden></div><p>Choose one answer, press SUBMIT, and you will see the correct answer with a short explanation.</p><div class="actions"><button class="btn primary" onclick="start()">START THE QUIZ</button><button class="btn secondary" onclick="home()">SEE ALL QUIZZES</button></div></div></section>
+<section id="play" hidden><div class="panel"><div class="meta"><span id="meta"></span><span class="streak" id="streak"></span></div><div class="bar"><span id="bar" style="width:0%"></span></div><div class="dots" id="dots"></div><h2 class="stem" id="stem"></h2><div id="choices" role="radiogroup"></div><div id="feedback" hidden></div><div class="actions"><button id="submit" class="btn primary" onclick="submit()" disabled>SUBMIT ANSWER</button><button id="next" class="btn primary" onclick="next()" hidden>NEXT QUESTION &#8594;</button><button class="btn secondary" onclick="quit()">QUIT</button></div></div></section>
+<section id="result" hidden><div class="panel res"><div class="badge" id="awardIcon" aria-label="Achievement badge"></div><div class="rtitle" id="award"></div><div class="ring" id="ring"></div><p class="rmsg" id="rmsg"></p><div class="cardwrap"><h3 id="cardH"></h3><p id="cardP"></p><canvas id="card" width="1080" height="1200"></canvas><div class="actions" style="margin-top:12px"><button class="btn primary" id="saveCard">&#128229; SAVE MY CARD</button></div></div><div class="actions" id="ractions"></div><a class="watch" href="https://echscoregroup.github.io/ECHSHELP/" target="_blank" rel="noopener">&#127916; Watch my videos on Helping Hands for ECHS &#8599;</a></div></section>
+</main>
+<footer>&copy; 2026 Cdr V K Santhanam (Retd). Original work. No copying, editing or reuse without written permission.<br><span style="opacity:.6">Preview v1.2</span></footer>
+<canvas id="cf" hidden></canvas>
+<script>
+const data=[
+{title:"Quiz # 1 - Category: Treatment at Empanelled Hospital",date:"02 DEC 2026",q:[
+["How can you find an empanelled hospital near you?",["Only by visiting the polyclinic","Through the ECHS mobile app or the CO ECHS website","By asking any local hospital","Only by calling the Regional Centre"],1,"The ECHS mobile app and the CO ECHS website both show empanelled hospitals."],
+["Who gives you a referral to an empanelled hospital?",["Any doctor in a government hospital","The Medical Officer (doctor) at the ECHS polyclinic","The empanelled hospital","The Regional Centre"],1,"Your polyclinic Medical Officer (doctor) gives the referral."],
+["Does a referral to an empanelled hospital have an expiry date?",["Yes, the validity is recorded in the referral","No, it never expires","Only for dependents' referrals","Only for emergency cases"],0,"The validity is recorded in the referral."],
+["Can you meet more than one specialist in OPD with one referral?",["No, one specialist only","Yes, up to 2","Yes, up to 3","Yes, any number"],2,"One referral can cover up to 3 specialists."],
+["An empanelled hospital is under “stop referral”. What does this mean for you?",["The hospital is closed to every Beneficiary","It will not treat ECHS patients with or without a referral","Emergency conditions will not be treated","You pay for treatment and get reimbursed"],1,"A hospital under stop referral will not treat ECHS patients. Choose another empanelled hospital."],
+["Mr Nair is 72. Can he go to an empanelled hospital for OPD without a referral?",["Yes","No, a referral is always needed","Only dependents can go for OPD","Only in an emergency OPD is allowed"],0,"Beneficiaries above 70 can go for OPD without a referral."],
+["Who can help if you face a problem at an empanelled hospital?",["Only the hospital’s ECHS billing desk","The OIC of your polyclinic or the JD (HS) at your local Regional Centre","The Central Organisation ECHS Helpline","I don’t know."],1,"Contact the OIC of your polyclinic or the JD (Hospital Services) at your Regional Centre."],
+["You paid for your treatment at an empanelled hospital because the hospital asked for payment. Will ECHS reimburse it?",["Yes, in full","Yes, at ECHS rates","No, reimbursement is not allowed","Yes, if the polyclinic agrees later"],2,"Paying and getting treated on your own is not reimbursable."],
+["A Beneficiary has sudden chest pain at 2 am. Is it a medical emergency?",["Yes","No, wait until morning","Only if it lasts an hour","Only if the polyclinic Dr says so"],0,"Any likelihood of loss of life or limb is considered an emergency medical condition."],
+["In a medical emergency, can a beneficiary go to the nearest empanelled hospital without a referral?",["Yes","No, get a referral from the nearest polyclinic","Call the OIC Polyclinic and take approval","Only on weekends"],0,"In an emergency, go to the nearest empanelled hospital without a referral."]
+]},
+{title:"Quiz # 2 - Category: Treatment at Polyclinic",date:"02 DEC 2026",q:[
+["Under non-emergency conditions, the first place I need to go for treatment is",["Any private hospital","Any military hospital","Any government hospital","ECHS Polyclinic"],3,"The ECHS polyclinic is the first point of contact."],
+["Is the ECHS polyclinic open 7 days a week, from Monday to Sunday?",["No","Yes","Closed only on government holidays","Depends on the OIC Polyclinic's decision"],0,"The polyclinic is open 6 days a week, Monday to Saturday."],
+["Can I obtain medicines from the polyclinic?",["Get medicines from a military hospital","No","Yes","Buy from any pharmacy and get 100% reimbursement"],2,"The polyclinic pharmacy will give you medicines as per the prescription."],
+["I am a spouse, 71 years old. Do I have priority to meet a doctor?",["Yes","No","I do not know","Depends on the OIC Polyclinic's orders"],0,"Female beneficiaries above 70 years have priority."],
+["Can I get treatment at a polyclinic without a valid ECHS Card or temporary slip?",["No","Yes","Yes, with an Aadhaar card","Yes, with a Service ID card"],0,"A valid ECHS Card or temporary slip is mandatory."],
+["I am a male beneficiary, 73 years old, holding a normal ECHS Card. Can I get priority to meet the doctor at the polyclinic?",["Yes","No","The OIC will approve if I meet him","No priority for anyone"],1,"Male beneficiaries above 75 years have priority for consultation at the polyclinic."],
+["Is any formal meeting with beneficiaries held at the polyclinic?",["Yes","No","I do not know.","It would be helpful to start this"],0,"The OIC Polyclinic holds a monthly meeting with beneficiaries at the polyclinic."],
+["Am I required to submit a medicine reimbursement claim to my parent polyclinic?",["No","Submit to any polyclinic","Yes","ECHS does not allow reimbursement"],2,"Reimbursement claims with original bills must be submitted to the parent polyclinic."],
+["Can I change my parent polyclinic every month?",["Yes, every month","Yes, every 3 months","Yes, every 6 months","The polyclinic can never be changed"],1,"The polyclinic can be changed online every 3 months."],
+["Can each beneficiary choose any polyclinic as the parent polyclinic?",["Yes","No","All beneficiaries in a family must always choose the same polyclinic","I do not know"],0,"Each beneficiary can choose any polyclinic as the parent polyclinic."]
+]},
+{title:"CAN YOU MANAGE AN EMERGENCY MEDICAL CONDITION?",date:"02 DEC 2026",q:[
+["Do you know what an emergency medical condition is?",["Fever, cough and cold","Loss of life or limb is possible","A doctor has advised a planned surgery","To get an OPD consultation on priority"],1,"If it is not treated, there is a chance of loss of life or limb."],
+["Can I go to any nearby hospital when an emergency condition occurs?",["No. I must go to the polyclinic to get a referral.","I must call the OIC of the polyclinic and get approval.","I should reach the nearest hospital.","I must call my friend for advice."],2,"Once an emergency is identified, you must reach the nearest empanelled hospital, non-empanelled hospital, military hospital, or government hospital."],
+["Do I need to run around and get a referral from the polyclinic if I am admitted to an empanelled hospital in an emergency?",["Yes. Contact the OIC of the polyclinic and get a referral.","Make payment to the empanelled hospital until you get a referral.","The empanelled hospital will take action to get a referral.","I should call the Regional Centre and request help to get a referral."],2,"The patient or family has no action to take. The empanelled hospital will take action to obtain a referral."],
+["If admitted to a non-empanelled hospital in an emergency, does the patient need to pay for the full treatment?",["Yes.","I will ask the non-empanelled hospital for cashless treatment.","I will pay as per ECHS rates and go home.","I don’t know what to do."],0,"One hundred per cent of the bills must be paid before discharge, as cashless treatment is not provided."],
+["Can I go to a non-empanelled hospital under a non-emergency condition and claim reimbursement?",["Not sure","I need to take the OIC Polyclinic's approval","No","I can pay and get reimbursement"],2,"Treatment at a non-empanelled hospital is reimbursed only under emergency conditions."],
+["Do I have to take any action when admitted to a non-empanelled hospital under emergency?",["No action needs to be taken","Yes. Inform the OIC Polyclinic and send the hospital's emergency report","Inform the Director of the Regional Centre","Ask the non-empanelled hospital to inform the polyclinic"],1,"Within 48 hours of reaching the emergency room, obtain the emergency report and send it to the OIC Polyclinic."],
+["Can I get 100% reimbursement of the treatment charges I paid to a non-empanelled hospital?",["Yes","I will get 75%","Reimbursement will be limited to ECHS rates","No reimbursement is allowed"],2,"Reimbursement will be limited to ECHS rates only."],
+["Can I submit a claim online for payment made for treatment at a non-empanelled hospital?",["Yes","No","I do not know.","Not sure"],0,"The claim can be completed and submitted online. Original copies of all documents must be submitted at the polyclinic."],
+["Can I find out online the status of a claim I submitted 3 months back?",["No online facility","Yes, using the online facility","Go to the OIC Polyclinic and ask for the status","Call the Regional Centre and ask for the status"],1,"Using the mobile app or a desktop computer, you can track your claim status."],
+["After discharge from a non-empanelled hospital, can I get medicines from ECHS?",["Not possible","Go to a military hospital and get them","Purchase from outside and get reimbursement even without an NA certificate","Yes, from the polyclinic"],3,"Medicines will be issued by the polyclinic based on the doctor's prescription."]
+]},
+{title:"Quiz # 4 - Category: Treatment at Military Hospital",date:"09 DEC 2026",q:[
+["Which ECHS beneficiary is eligible for treatment at a military hospital?",["Any ECHS beneficiary who has a valid card or temporary slip","Only a son or daughter of an ESM with a valid ECHS Card or temporary slip","Only an ESM, spouse and dependents up to the age of 25 with a valid card or temporary slip","Only parents above 75 years with a valid card or temporary slip"],2,"Beyond 25 years, dependent beneficiaries are not eligible for routine treatment."],
+["Can I demand a referral to an empanelled hospital from a specialist at a military hospital?",["No.","Yes","I do not know the answer","A military hospital will never give a referral to an empanelled hospital"],0,"Based on the capacity and capability available at the military hospital, the specialist will decide whether to refer a beneficiary to an empanelled hospital."],
+["I am a 73-year-old spouse with a valid ECHS Card or temporary slip. Can I go to a military hospital for OPD without a referral from my parent military polyclinic (MIL PC)?",["Yes.","I am not eligible for treatment at a military hospital","No","I need a referral from an empanelled hospital to go to a military hospital"],2,"Eligible beneficiaries below 75 years must obtain a referral from the MIL PC."],
+["My father (a beneficiary), aged 68 years, has chest pain. Can I take him to the nearest military hospital?",["No","I need to first call the hospital and check","Take him to the polyclinic and get a referral","Yes"],3,"In a medical emergency, a beneficiary can be taken to the nearest military hospital to save life or limb."],
+["Will the parent MIL PC always refer an ESM below 75 years to a military hospital for specialist consultation?",["Yes","Depends on the patient's choice","No","Will refer to a government hospital"],0,"The parent MIL PC will always refer an ESM and spouse below 75 years, and dependents below 25 years, to a military hospital."],
+["Will the parent MIL PC always refer a dependent parent above 25 years to an empanelled hospital for specialist consultation?",["No","Yes","I will first call the military hospital and ask for the rules","A beneficiary can request a referral to go to a military hospital"],1,"All dependent beneficiaries above 25 years will always be referred to an empanelled hospital (except a spouse)."],
+["Can I obtain medicines from the military hospital store after the specialist consultation?",["Yes","No","I will get an NA certificate from the specialist and purchase","ECHS never gives medicines"],1,"Medicines are always to be obtained from the polyclinic."],
+["I am a 78-year-old ESM and my parent polyclinic is a MIL PC. Can I choose a military or an empanelled hospital for routine OPD?",["Yes","No","I will call the OIC MIL PC and ask for his approval","I will call the ECHS desk at the empanelled hospital for approval"],0,"An ESM or spouse who is above 75 years can decide to go to a military or an empanelled hospital for direct OPD without a referral from the polyclinic."],
+["My father was admitted to a military hospital in an emergency. Do I have to pay the hospital charges on discharge?",["I will decide to pay or not to pay","I don’t know","No","Yes"],3,"Hospital bills must be paid in full. Apply for 100% reimbursement."],
+["My 22-year-old dependent son's ECHS Card was blocked a few days back because he no longer meets the eligibility condition. Can he be treated at a military hospital?",["Yes","I need to request the doctor at the military hospital","No","I need to get a referral from the polyclinic"],2,"Dependent beneficiaries whose card is blocked because they are no longer eligible will not get ECHS facilities."]
+]},
+{title:"ECHS 64 KB CARD?",date:"17 DEC 2026",intro:"For every question, and beyond the quiz, watch the videos of Cdr V K Santhanam (Retd). Visit the YouTube channel or website called HELPING HANDS FOR ECHS.",q:[
+["I retired 12 years back. How do I get an ECHS Card?",["Write an application to your Records Office for issuing a card","Go to the ZSB and submit an application and proof to get a card.","Register and apply online using the ECHS site https://echs.sourceinfosys.com","I do not know, and I am asking many people for a solution"],2,"The ECHS Card can be obtained only by applying online at the official ECHS site: https://echs.sourceinfosys.com"],
+["Do I pay a joining membership fee to get the card?",["No.","Yes","ECHS Hq will send the card once I write a request letter","I pay only the card charges"],1,"Every person eligible to join will pay a one-time membership fee and the amount is based on the last rank held on retirement. There are a few exceptions such as eligible ESMs retired before 1 Jan 1997."],
+["Do I need to fill in a separate ECHS Card application for my spouse and dependents?",["No","Yes","Only for parents who are dependent","Only for a dependent who is above 18 years"],0,"Only one application needs to be filled in online."],
+["Do I pay the one-time membership fee although I have an ECHS Card issued in 2006?",["Yes","I can use the old and new cards after paying the membership fee for the new card","If I surrender the old card, ECHS will automatically issue a new card with the same details","No"],3,"If you have an old 16 KB or 32 KB card, no membership fee is required."],
+["My dependent is 60% disabled. Does he get a special ECHS Card?",["No","Yes","He needs to get a UDID card and not an ECHS Card","If he earns more than Rs 9,000 per month, he cannot get an ECHS Card"],1,"Beneficiaries with a disability above 40% will get a White Card with certain privileges."],
+["Will my choice of parent polyclinic automatically apply to my other dependents?",["No","Yes","You can select a different parent polyclinic while applying","Only a spouse can have a different parent polyclinic"],0,"Once you receive the ECHS Card, each member can choose any polyclinic as the parent polyclinic."],
+["Do I have to submit a written application or request to the OIC Polyclinic for every action to manage my ECHS Card?",["Yes","No","I don’t know","Only changing my parent polyclinic is online. All the rest need a written request."],1,"Over 98% of the actions to manage your ECHS Card are online only."],
+["Is it possible to use a Xerox copy of my ECHS Card to get ECHS services, so that my original card is never lost?",["Yes","A laminated Xerox copy will be enough","No","A photo of the original card on my mobile phone is always accepted"],2,"The original 64 KB Card is a must for obtaining facilities."],
+["Do I file an FIR on losing my ECHS Card?",["Yes","File a complaint in writing to the OIC Polyclinic","Use my dependent’s card to get all ECHS facilities","No"],3,"No FIR is necessary. Follow the steps to get a new card using the online facilities."],
+["Can I change the printed details on my card at any time?",["Yes","The OIC Polyclinic’s permission must be taken first","Apply as a fresh applicant online to get another card","They can never be changed in my lifetime"],0,"Online facilities are available to change the details printed on the card. Some rules must be followed."]
+]}
+];
+let qi=0,idx=0,points=0,attempted=0,choice=null,locked=false,lastQuiz=0,streak=0,marks=[],missed=[];
+const $=id=>document.getElementById(id);
+const ICONS=[["polyclinic","🩺"],["emergency","🚑"],["military","🎖️"],["card","💳"],["referral","📨"],["hospital","🏥"]];
+function icon(t){t=t.toLowerCase();for(const [k,v] of ICONS)if(t.indexOf(k)>=0)return v;return "📋"}
+function parts(t,i){const m=t.match(/^Quiz\s*#\s*\d+\s*-\s*Category:\s*(.+)$/i);return {no:i+1,label:m?m[1]:t}}
+function linkify(el,t){el.replaceChildren();String(t).split(/(https?:\/\/[^\s]+)/).forEach(p=>{if(/^https?:\/\//.test(p)){const a=document.createElement("a");a.href=p;a.target="_blank";a.rel="noopener";a.textContent=p;a.style.cssText="color:inherit;font-weight:800;text-decoration:underline;word-break:break-all";el.append(a)}else if(p)el.append(document.createTextNode(p))})}
+function page(id){["list","intro","play","result"].forEach(x=>$(x).hidden=x!==id);window.scrollTo(0,0)}
+function home(){stopCf();buildList();page("list")}
+function buildList(){
+ const n=data.length,qs=data.reduce((a,d)=>a+d.q.length,0);
+ $("stats").innerHTML='<div class="stat"><b>FREE</b><span>FOR EVERYONE</span></div>';
+ const c=$("cards");c.replaceChildren();
+ data.forEach((d,i)=>{const p=parts(d.title,i),a=document.createElement("article");a.className="qcard";
+  a.innerHTML=(i===n-1&&n>1?'<span class="new">NEW</span>':'')+'<div class="qnum">'+p.no+'</div><div class="ico">'+icon(d.title)+'</div>'+(d.date?'<div class="ldate">&#128197; LAUNCHED '+d.date+'</div>':'')+'<h2></h2><p class="sub">'+d.q.length+' questions &middot; about '+Math.max(2,Math.round(d.q.length*0.4))+' minutes</p><button class="btn primary">START QUIZ &#8594;</button>';
+  a.querySelector("h2").textContent=p.label;a.querySelector("button").onclick=()=>intro(i);c.append(a)})}
+function intro(i){qi=i;lastQuiz=i;const p=parts(data[i].title,i);$("introIcon").textContent=icon(data[i].title);$("introNo").textContent="QUIZ # "+p.no+(data[i].date?"  |  LAUNCHED "+data[i].date:"");$("introTitle").textContent=p.label;$("introCount").textContent=data[i].q.length+" questions";const m=$("introMessage");m.textContent=data[i].intro||"";m.hidden=!data[i].intro;page("intro")}
+function start(){idx=0;points=0;attempted=0;streak=0;missed=[];marks=data[qi].q.map(()=>0);render()}
+const OK=["Hurray! Well done!","Hurray! You know your ECHS!","Excellent! Spot on!","Hurray! Great answer!","Wonderful! Keep going!"];
+const NO=["Here is what to remember","Good to know this","A useful point to remember","Keep this in mind"];
+function render(){
+ choice=null;locked=false;const q=data[qi].q[idx],total=data[qi].q.length;
+ $("meta").textContent="Question "+(idx+1)+" of "+total;
+ $("streak").textContent=streak>=2?"🔥 "+streak+" in a row!":(idx===Math.floor(total/2)&&idx>0?"Halfway there!":(idx===total-1?"Last question!":""));
+ $("bar").style.width=(idx/total*100)+"%";
+ $("dots").innerHTML=marks.map((m,i)=>'<i class="'+(m?"done":i===idx?"cur":"")+'"></i>').join("");
+ linkify($("stem"),q[0]);
+ const c=$("choices");c.replaceChildren();
+ q[1].forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="opt";b.setAttribute("role","radio");const L=document.createElement("span");L.className="L";L.textContent=String.fromCharCode(65+i);const t=document.createElement("span");t.textContent=v;b.append(L,t);b.onclick=()=>pick(i);c.append(b)});
+ $("feedback").hidden=true;$("submit").hidden=false;$("submit").disabled=true;$("next").hidden=true;page("play")}
+function pick(i){if(locked)return;choice=i;document.querySelectorAll(".opt").forEach((n,k)=>n.classList.toggle("chosen",k===i));$("submit").disabled=false}
+function submit(){
+ if(choice===null||locked)return;locked=true;attempted++;
+ const q=data[qi].q[idx],ok=choice===q[2];if(ok){points++;streak++}else{streak=0;missed.push(idx)}marks[idx]=1;
+ document.querySelectorAll(".opt").forEach((n,k)=>{n.disabled=true;n.classList.remove("chosen");if(k===choice)n.classList.add("picked");else n.classList.add("dim")});
+ const f=$("feedback");f.hidden=false;f.className="feedback";f.replaceChildren();
+ const h=document.createElement("b");h.textContent=ok?"\u{1F389} "+OK[idx%OK.length]:"\u{1F4A1} "+NO[idx%NO.length];f.append(h);
+ if(!ok){const an=document.createElement("div");an.className="ans";an.textContent="The answer is "+String.fromCharCode(65+q[2])+". "+q[1][q[2]];f.append(an)}
+ const a=document.createElement("div");linkify(a,q[3]);f.append(a);
+ const total=data[qi].q.length;$("meta").textContent="Question "+(idx+1)+" of "+total;
+ $("streak").textContent=streak>=2?"\u{1F525} "+streak+" in a row!":"";
+ $("bar").style.width=((idx+1)/total*100)+"%";
+ $("dots").innerHTML=marks.map(m=>'<i class="'+(m?"done":"")+'"></i>').join("");
+ $("submit").hidden=true;const n=$("next");n.innerHTML=(idx===total-1?"VIEW MY SCORE":"NEXT QUESTION")+" &#8594;";n.hidden=false;n.focus({preventScroll:true})}
+function next(){if(!locked)return;if(idx<data[qi].q.length-1){idx++;render()}else result()}
+function quit(){if(attempted===0){home();return}result()}
+function result(){
+ let title,icon_,msg;
+ const pctB=attempted?points/attempted:0;
+ if(pctB>=0.8){title="ECHS CHAMPION";icon_="🏆";msg="Excellent! You know your ECHS very well. Try the other quizzes and help a friend to take one."}
+ else if(pctB>=0.4){title="ECHS ACHIEVER";icon_="🥇";msg="Good work! Read the explanations again, try this quiz once more and aim for ECHS CHAMPION."}
+ else{title="ECHS LEARNER";icon_="🌱";msg="A good start! Every answer taught you something. Try again, or watch my videos to learn more."}
+ $("awardIcon").textContent=icon_;$("award").textContent=title;$("rmsg").textContent=msg;
+ const pct=attempted?points/attempted:0,R=70,C=2*Math.PI*R;
+ $("ring").innerHTML='<svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="'+R+'" fill="none" stroke="#e8eaee" stroke-width="14"/><circle cx="85" cy="85" r="'+R+'" fill="none" stroke="#c6a45a" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" id="arc"/></svg><div class="t">'+points+' / '+attempted+'<small>CORRECT</small></div>';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const a=$("arc");if(a){a.style.transition="stroke-dashoffset 1.1s ease-out";a.style.strokeDashoffset=C*(1-pct)}}));
+ const ra=$("ractions");ra.replaceChildren();
+ const again=document.createElement("button");again.className="btn primary";again.textContent="TRY THIS QUIZ AGAIN";again.onclick=()=>{stopCf();intro(lastQuiz)};ra.append(again);
+ if(lastQuiz<data.length-1){const nx=document.createElement("button");nx.className="btn primary";nx.innerHTML="TRY QUIZ # "+(lastQuiz+2)+" &#8594;";nx.onclick=()=>{stopCf();intro(lastQuiz+1)};ra.append(nx)}
+ const hm=document.createElement("button");hm.className="btn secondary";hm.textContent="SEE ALL QUIZZES";hm.onclick=home;ra.append(hm);
+ drawCard(title);page("result");if(pctB>=0.8)confetti(220);else if(pctB>=0.4)confetti(70)}
+function wrap(x,t,w){const words=String(t).split(" "),L=[];let cur="";for(const wd of words){const tt=cur?cur+" "+wd:wd;if(x.measureText(tt).width>w&&cur){L.push(cur);cur=wd}else cur=tt}if(cur)L.push(cur);return L}
+function rr(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+function drawCard(award){
+ const d=data[qi],p=parts(d.title,qi),W=1080,P=56,IW=W-2*P,perfect=missed.length===0&&attempted>0;
+ const cv=$("card"),c=cv.getContext("2d"),FB="'Segoe UI',Arial,sans-serif";
+ const items=missed.map(i=>({q:d.q[i][0],a:String.fromCharCode(65+d.q[i][2])+". "+d.q[i][1][d.q[i][2]]}));
+ c.font="700 31px "+FB;const qL=items.map(it=>wrap(c,it.q,IW-90));
+ c.font="800 29px "+FB;const aL=items.map(it=>wrap(c,it.a,IW-90));
+ const boxH=items.map((it,i)=>34+qL[i].length*40+14+aL[i].length*38+26);
+ const H0=300,bodyH=perfect?330:(130+boxH.reduce((a,b)=>a+b+18,0)),FOOT=640,H=H0+bodyH+FOOT;
+ cv.height=H;let y=0;
+ const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,"#0b1f3a");g.addColorStop(1,"#16355f");c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle="#c6a45a";c.fillRect(0,0,W,12);c.fillRect(0,H-12,W,12);
+ try{const im=$("logo");c.save();c.beginPath();c.arc(P+60,100,60,0,7);c.clip();c.fillStyle="#fff";c.fillRect(P,40,120,120);c.drawImage(im,P,40,120,120);c.restore();c.strokeStyle="#e8c76a";c.lineWidth=5;c.beginPath();c.arc(P+60,100,60,0,7);c.stroke()}catch(e){}
+ c.textBaseline="alphabetic";c.textAlign="left";c.fillStyle="#e8c76a";c.font="900 84px 'Arial Black',Impact,"+FB;c.fillText("ECHS QUIZ",P+150,118);
+ c.fillStyle="#dbe5f4";c.font="700 26px "+FB;c.fillText("HELPING HANDS FOR ECHS",P+154,160);
+ c.fillStyle="#e8c76a";c.font="800 27px "+FB;wrap(c,"Quiz # "+p.no+"  |  "+p.label,IW).slice(0,2).forEach((l,i)=>c.fillText(l,P,228+i*34));
+ y=H0;
+ if(perfect){
+  c.textAlign="center";c.font="120px "+FB;c.fillText("\u{1F3C6}",W/2,y+60);
+  c.fillStyle="#fff";c.font="900 66px "+FB;c.fillText(award,W/2,y+150);
+  c.fillStyle="#e8c76a";c.font="800 40px "+FB;c.fillText(points+" out of "+attempted+"!",W/2,y+212);
+  c.fillStyle="#dbe5f4";c.font="600 30px "+FB;c.fillText("I know my ECHS. Do you?",W/2,y+266);c.textAlign="left";
+  y+=bodyH;
+ }else{
+  c.fillStyle="#fff";c.font="900 40px "+FB;c.fillText("\u{1F4CC} REMEMBER THESE "+items.length+" THING"+(items.length>1?"S":"")+" ABOUT ECHS",P,y+40);
+  c.fillStyle="#dbe5f4";c.font="600 27px "+FB;c.fillText("Keep this card. It will help you at the hospital.",P,y+86);
+  y+=120;
+  items.forEach((it,i)=>{
+   c.fillStyle="#fff";rr(c,P,y,IW,boxH[i],20);c.fill();c.fillStyle="#c6a45a";rr(c,P,y,12,boxH[i],6);c.fill();
+   c.fillStyle="#0b1f3a";c.font="700 31px "+FB;let yy=y+52;qL[i].forEach(l=>{c.fillText(l,P+40,yy);yy+=40});
+   yy+=6;c.fillStyle="#8a6b22";c.font="800 29px "+FB;aL[i].forEach((l,k)=>{c.fillText(l,P+40,yy);yy+=38});
+   y+=boxH[i]+18});
+  y+=12;
+ }
+ c.strokeStyle="#c6a45a";c.lineWidth=3;c.beginPath();c.moveTo(P,y+10);c.lineTo(W-P,y+10);c.stroke();
+ y+=62;c.fillStyle="#e8c76a";c.font="900 38px "+FB;c.fillText("WANT TO KNOW MORE ABOUT ECHS?",P,y);
+ c.fillStyle="#fff";c.font="600 29px "+FB;
+ ["\u25B6 Visit my YouTube channel HELPING HANDS FOR ECHS","\u25B6 or watch the videos in the Video Library on my website."].forEach(t=>{wrap(c,t,IW).forEach(l=>{y+=42;c.fillText(l,P,y)})});
+ y+=32;c.fillStyle="#ffffff1c";rr(c,P,y,IW,150,18);c.fill();c.strokeStyle="#e8c76a";c.lineWidth=2;rr(c,P,y,IW,150,18);c.stroke();
+ c.fillStyle="#e8c76a";c.font="800 31px "+FB;c.fillText("\u{1F514} Please hit SUBSCRIBE (only once!)",P+28,y+52);
+ c.fillStyle="#fff";c.font="600 27px "+FB;wrap(c,"Benefit to you: every new ECHS video reaches you first.",IW-56).forEach((l,i)=>c.fillText(l,P+28,y+98+i*34));
+ y+=150+58;
+ c.fillStyle="#fff";c.font="900 36px "+FB;c.fillText("Cdr V K Santhanam (Retd)",P,y);
+ c.fillStyle="#dbe5f4";c.font="600 28px "+FB;
+ ["\u{1F4F1} WhatsApp: 97400 72879","\u2709 Email: sanoppi@duck.com","\u{1F310} echscoregroup.github.io/ECHSHELP"].forEach(t=>{y+=44;c.fillText(t,P,y)});
+ c.fillStyle="#9fb2cf";c.font="500 19px "+FB;c.textAlign="center";c.fillText("\u00A9 2026 Cdr V K Santhanam (Retd). Original work. No copying, editing or reuse without written permission.",W/2,H-30);c.textAlign="left";
+ $("cardH").textContent=perfect?"\u{1F3C6} YOUR CHAMPION CARD":"\u{1F4CC} YOUR TAKE-AWAY CARD";
+ $("cardP").textContent=perfect?"Save it and show your friends.":"Save it on your phone. It has the points to remember.";
+ $("saveCard").onclick=()=>{try{cv.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="My ECHS card - quiz "+p.no+".png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)})}catch(e){alert("Press and hold the card, then choose Save image.")}}
+}
+let cfRun=false;
+function stopCf(){cfRun=false;const c=$("cf");c.hidden=true}
+function confetti(n){
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const c=$("cf"),x=c.getContext("2d");c.hidden=false;c.width=innerWidth;c.height=innerHeight;cfRun=true;
+ const cols=["#c6a45a","#e8c76a","#0b1f3a","#16355f","#ffffff","#d4342c","#1f8a4c"];
+ const ps=Array.from({length:n},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,w:6+Math.random()*7,h:9+Math.random()*9,vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,r:Math.random()*6,vr:-.2+Math.random()*.4,c:cols[Math.random()*cols.length|0]}));
+ const t0=performance.now();
+ (function f(t){if(!cfRun)return;x.clearRect(0,0,c.width,c.height);let alive=0;
+  ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;if(p.y<c.height+20)alive++;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
+  if(alive&&t-t0<6000)requestAnimationFrame(f);else stopCf()})(t0)}
+document.addEventListener("keydown",e=>{if($("play").hidden)return;const k=e.key.toLowerCase();if(!locked&&"abcd".indexOf(k)>=0&&k.length===1){const i=k.charCodeAt(0)-97;if(i<data[qi].q[idx][1].length)pick(i)}});
+buildList();
+</script></body></html>
