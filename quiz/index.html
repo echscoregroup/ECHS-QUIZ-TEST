@@ -87,11 +87,11 @@ footer{max-width:1040px;margin:6px auto 22px;padding:0 16px;text-align:center;fo
 <section id="play" hidden><div class="panel"><div class="meta"><span id="meta"></span><span class="streak" id="streak"></span></div><div class="bar"><span id="bar" style="width:0%"></span></div><div class="dots" id="dots"></div><h2 class="stem" id="stem"></h2><div id="choices" role="radiogroup"></div><div id="feedback" hidden></div><div class="actions"><button id="submit" class="btn primary" onclick="submit()" disabled>SUBMIT ANSWER</button><button id="next" class="btn primary" onclick="next()" hidden>NEXT QUESTION &#8594;</button><button class="btn secondary" onclick="quit()">QUIT</button></div></div></section>
 <section id="result" hidden><div class="panel res"><div class="badge" id="awardIcon" aria-label="Achievement badge"></div><div class="rtitle" id="award"></div><div class="ring" id="ring"></div><p class="rmsg" id="rmsg"></p><div class="cardwrap"><h3 id="cardH"></h3><p id="cardP"></p><canvas id="card" width="1080" height="1200"></canvas><div class="actions" style="margin-top:12px"><button class="btn primary" id="saveCard">&#128229; SAVE MY CARD</button></div></div><div class="actions" id="ractions"></div><a class="watch" href="https://echscoregroup.github.io/ECHSHELP/" target="_blank" rel="noopener">&#127916; Watch my videos on Helping Hands for ECHS &#8599;</a></div></section>
 </main>
-<footer>&copy; 2026 Cdr V K Santhanam (Retd). Original work. No copying, editing or reuse without written permission.<br><span style="opacity:.6">Preview v1.2</span></footer>
+<footer>&copy; 2026 Cdr V K Santhanam (Retd). Original work. No copying, editing or reuse without written permission.<br><span style="opacity:.6">Quiz page v1.3</span></footer>
 <canvas id="cf" hidden></canvas>
 <script>
 const data=[
-{title:"Quiz # 1 - Category: Treatment at Empanelled Hospital",date:"02 DEC 2026",q:[
+{title:"Quiz # 1 - Treatment at Empanelled Hospital",date:"02 DEC 2026",q:[
 ["How can you find an empanelled hospital near you?",["Only by visiting the polyclinic","Through the ECHS mobile app or the CO ECHS website","By asking any local hospital","Only by calling the Regional Centre"],1,"The ECHS mobile app and the CO ECHS website both show empanelled hospitals."],
 ["Who gives you a referral to an empanelled hospital?",["Any doctor in a government hospital","The Medical Officer (doctor) at the ECHS polyclinic","The empanelled hospital","The Regional Centre"],1,"Your polyclinic Medical Officer (doctor) gives the referral."],
 ["Does a referral to an empanelled hospital have an expiry date?",["Yes, the validity is recorded in the referral","No, it never expires","Only for dependents' referrals","Only for emergency cases"],0,"The validity is recorded in the referral."],
@@ -103,7 +103,7 @@ const data=[
 ["A Beneficiary has sudden chest pain at 2 am. Is it a medical emergency?",["Yes","No, wait until morning","Only if it lasts an hour","Only if the polyclinic Dr says so"],0,"Any likelihood of loss of life or limb is considered an emergency medical condition."],
 ["In a medical emergency, can a beneficiary go to the nearest empanelled hospital without a referral?",["Yes","No, get a referral from the nearest polyclinic","Call the OIC Polyclinic and take approval","Only on weekends"],0,"In an emergency, go to the nearest empanelled hospital without a referral."]
 ]},
-{title:"Quiz # 2 - Category: Treatment at Polyclinic",date:"02 DEC 2026",q:[
+{title:"Quiz # 2 - Treatment at Polyclinic",date:"02 DEC 2026",q:[
 ["Under non-emergency conditions, the first place I need to go for treatment is",["Any private hospital","Any military hospital","Any government hospital","ECHS Polyclinic"],3,"The ECHS polyclinic is the first point of contact."],
 ["Is the ECHS polyclinic open 7 days a week, from Monday to Sunday?",["No","Yes","Closed only on government holidays","Depends on the OIC Polyclinic's decision"],0,"The polyclinic is open 6 days a week, Monday to Saturday."],
 ["Can I obtain medicines from the polyclinic?",["Get medicines from a military hospital","No","Yes","Buy from any pharmacy and get 100% reimbursement"],2,"The polyclinic pharmacy will give you medicines as per the prescription."],
@@ -115,7 +115,7 @@ const data=[
 ["Can I change my parent polyclinic every month?",["Yes, every month","Yes, every 3 months","Yes, every 6 months","The polyclinic can never be changed"],1,"The polyclinic can be changed online every 3 months."],
 ["Can each beneficiary choose any polyclinic as the parent polyclinic?",["Yes","No","All beneficiaries in a family must always choose the same polyclinic","I do not know"],0,"Each beneficiary can choose any polyclinic as the parent polyclinic."]
 ]},
-{title:"CAN YOU MANAGE AN EMERGENCY MEDICAL CONDITION?",date:"02 DEC 2026",q:[
+{title:"Quiz # 3 - Can You Manage an Emergency Medical Condition?",date:"02 DEC 2026",q:[
 ["Do you know what an emergency medical condition is?",["Fever, cough and cold","Loss of life or limb is possible","A doctor has advised a planned surgery","To get an OPD consultation on priority"],1,"If it is not treated, there is a chance of loss of life or limb."],
 ["Can I go to any nearby hospital when an emergency condition occurs?",["No. I must go to the polyclinic to get a referral.","I must call the OIC of the polyclinic and get approval.","I should reach the nearest hospital.","I must call my friend for advice."],2,"Once an emergency is identified, you must reach the nearest empanelled hospital, non-empanelled hospital, military hospital, or government hospital."],
 ["Do I need to run around and get a referral from the polyclinic if I am admitted to an empanelled hospital in an emergency?",["Yes. Contact the OIC of the polyclinic and get a referral.","Make payment to the empanelled hospital until you get a referral.","The empanelled hospital will take action to get a referral.","I should call the Regional Centre and request help to get a referral."],2,"The patient or family has no action to take. The empanelled hospital will take action to obtain a referral."],
@@ -127,7 +127,7 @@ const data=[
 ["Can I find out online the status of a claim I submitted 3 months back?",["No online facility","Yes, using the online facility","Go to the OIC Polyclinic and ask for the status","Call the Regional Centre and ask for the status"],1,"Using the mobile app or a desktop computer, you can track your claim status."],
 ["After discharge from a non-empanelled hospital, can I get medicines from ECHS?",["Not possible","Go to a military hospital and get them","Purchase from outside and get reimbursement even without an NA certificate","Yes, from the polyclinic"],3,"Medicines will be issued by the polyclinic based on the doctor's prescription."]
 ]},
-{title:"Quiz # 4 - Category: Treatment at Military Hospital",date:"09 DEC 2026",q:[
+{title:"Quiz # 4 - Treatment at Military Hospital",date:"09 DEC 2026",q:[
 ["Which ECHS beneficiary is eligible for treatment at a military hospital?",["Any ECHS beneficiary who has a valid card or temporary slip","Only a son or daughter of an ESM with a valid ECHS Card or temporary slip","Only an ESM, spouse and dependents up to the age of 25 with a valid card or temporary slip","Only parents above 75 years with a valid card or temporary slip"],2,"Beyond 25 years, dependent beneficiaries are not eligible for routine treatment."],
 ["Can I demand a referral to an empanelled hospital from a specialist at a military hospital?",["No.","Yes","I do not know the answer","A military hospital will never give a referral to an empanelled hospital"],0,"Based on the capacity and capability available at the military hospital, the specialist will decide whether to refer a beneficiary to an empanelled hospital."],
 ["I am a 73-year-old spouse with a valid ECHS Card or temporary slip. Can I go to a military hospital for OPD without a referral from my parent military polyclinic (MIL PC)?",["Yes.","I am not eligible for treatment at a military hospital","No","I need a referral from an empanelled hospital to go to a military hospital"],2,"Eligible beneficiaries below 75 years must obtain a referral from the MIL PC."],
@@ -139,7 +139,7 @@ const data=[
 ["My father was admitted to a military hospital in an emergency. Do I have to pay the hospital charges on discharge?",["I will decide to pay or not to pay","I don’t know","No","Yes"],3,"Hospital bills must be paid in full. Apply for 100% reimbursement."],
 ["My 22-year-old dependent son's ECHS Card was blocked a few days back because he no longer meets the eligibility condition. Can he be treated at a military hospital?",["Yes","I need to request the doctor at the military hospital","No","I need to get a referral from the polyclinic"],2,"Dependent beneficiaries whose card is blocked because they are no longer eligible will not get ECHS facilities."]
 ]},
-{title:"ECHS 64 KB CARD?",date:"17 DEC 2026",intro:"For every question, and beyond the quiz, watch the videos of Cdr V K Santhanam (Retd). Visit the YouTube channel or website called HELPING HANDS FOR ECHS.",q:[
+{title:"Quiz # 5 - ECHS 64 KB Card?",date:"17 DEC 2026",intro:"For every question, and beyond the quiz, watch the videos of Cdr V K Santhanam (Retd). Visit the YouTube channel or website called HELPING HANDS FOR ECHS.",q:[
 ["I retired 12 years back. How do I get an ECHS Card?",["Write an application to your Records Office for issuing a card","Go to the ZSB and submit an application and proof to get a card.","Register and apply online using the ECHS site https://echs.sourceinfosys.com","I do not know, and I am asking many people for a solution"],2,"The ECHS Card can be obtained only by applying online at the official ECHS site: https://echs.sourceinfosys.com"],
 ["Do I pay a joining membership fee to get the card?",["No.","Yes","ECHS Hq will send the card once I write a request letter","I pay only the card charges"],1,"Every person eligible to join will pay a one-time membership fee and the amount is based on the last rank held on retirement. There are a few exceptions such as eligible ESMs retired before 1 Jan 1997."],
 ["Do I need to fill in a separate ECHS Card application for my spouse and dependents?",["No","Yes","Only for parents who are dependent","Only for a dependent who is above 18 years"],0,"Only one application needs to be filled in online."],
@@ -156,7 +156,7 @@ let qi=0,idx=0,points=0,attempted=0,choice=null,locked=false,lastQuiz=0,streak=0
 const $=id=>document.getElementById(id);
 const ICONS=[["polyclinic","🩺"],["emergency","🚑"],["military","🎖️"],["card","💳"],["referral","📨"],["hospital","🏥"]];
 function icon(t){t=t.toLowerCase();for(const [k,v] of ICONS)if(t.indexOf(k)>=0)return v;return "📋"}
-function parts(t,i){const m=t.match(/^Quiz\s*#\s*\d+\s*-\s*Category:\s*(.+)$/i);return {no:i+1,label:m?m[1]:t}}
+function parts(t,i){const m=t.match(/^Quiz\s*#\s*\d+\s*-\s*(?:Category:\s*)?(.+)$/i);return {no:i+1,label:m?m[1]:t}}
 function linkify(el,t){el.replaceChildren();String(t).split(/(https?:\/\/[^\s]+)/).forEach(p=>{if(/^https?:\/\//.test(p)){const a=document.createElement("a");a.href=p;a.target="_blank";a.rel="noopener";a.textContent=p;a.style.cssText="color:inherit;font-weight:800;text-decoration:underline;word-break:break-all";el.append(a)}else if(p)el.append(document.createTextNode(p))})}
 function page(id){["list","intro","play","result"].forEach(x=>$(x).hidden=x!==id);window.scrollTo(0,0)}
 function home(){stopCf();buildList();page("list")}
